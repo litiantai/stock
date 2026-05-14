@@ -1,20 +1,25 @@
 {
-  "name": "test",
-  "type": "module",
+  "name": "stock",
+  "private": true,
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "$npm_execpath run build && vite preview",
-    "deploy": "$npm_execpath run build && wrangler deploy",
-    "cf-typegen": "wrangler types --env-interface CloudflareBindings"
-  },
-  "dependencies": {
-    "hono": "^4.12.18"
+    "dev:api": "pnpm --filter @stock/api dev",
+    "dev:expo": "pnpm --filter @stock/expo start",
+    "dev:expo:web": "pnpm --filter @stock/expo start --web",
+    "dev:web": "pnpm --filter @stock/web dev",
+    "fmt": "oxfmt",
+    "fmt:check": "oxfmt --check"
   },
   "devDependencies": {
-    "@cloudflare/vite-plugin": "^1.2.3",
-    "vite": "^6.3.5",
-    "vite-ssr-components": "^0.6.1",
-    "wrangler": "^4.17.0"
+    "react": "catalog:",
+    "react-dom": "catalog:"
+  },
+  "dependencies": {
+    "oxfmt": "^0.49.0"
+  },
+  "pnpm": {
+    "overrides": {
+      "react": "19.1.0",
+      "react-dom": "19.1.0"
+    }
   }
 }

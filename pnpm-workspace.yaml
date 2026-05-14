@@ -1,0 +1,12 @@
+packages:
+  - 'apps/*'
+  - 'packages/*'
+  - 'backend/*'
+
+catalog:
+  # 与 react-native 自带的 react-native-renderer 主版本必须一致（RN 0.81 为 19.1.x）
+  react: 19.1.0
+  react-dom: 19.1.0
+  react-test-renderer: 19.1.0
+  '@types/react': ~19.1.0
+  '@types/react-dom': ~19.1.0
