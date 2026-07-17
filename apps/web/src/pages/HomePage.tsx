@@ -4,8 +4,21 @@ import reactLogo from '../assets/react.svg'
 import viteLogo from '../assets/vite.svg'
 import heroImg from '../assets/hero.png'
 import '../App.css'
+import { fetchRequest, fetchRequestById, fetchEntryComment, fetchSearch } from '../api/login'
 
 export default function HomePage() {
+  fetchRequest('123').then(res => {
+    console.log(res)
+  })
+  fetchRequestById('123').then(res => {
+    console.log(res)
+  })
+  fetchEntryComment('123', '456').then(res => {
+    console.log(res)
+  })
+  fetchSearch({ tags: 'aaa' }).then(res => {
+    console.log(res)
+  })
   const [count, setCount] = useState(0)
 
   return (

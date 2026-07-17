@@ -42,4 +42,38 @@ app.get('/v1/hello', (c) =>
   })
 )
 
+app.get('/v1/request', (c) => {
+  const id = c.req.query('id');
+  return c.json({
+    ok: true,
+    message: id,
+  })
+})
+
+app.get('/v1/requests/:id', (c) => {
+  const id = c.req.param('id');
+  return c.json({
+    ok: true,
+    message: id,
+  })
+})
+
+app.get('/entry/:id/comment/:commentId', async (c) => {
+  const { id, commentId } = c.req.param()
+  return c.json({
+    ok: true,
+    message: `${id}-${commentId}`,
+  })
+})
+
+app.get('/search', async (c) => {
+  // tags will be string[]
+  const tags = c.req.queries('tags')
+  // ...
+  return c.json({
+    ok: true,
+    message: tags,
+  })
+})
+
 export default app

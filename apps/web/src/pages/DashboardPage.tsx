@@ -3,7 +3,6 @@ import { clearAuthToken, getAuthToken } from '../api/http'
 
 export default function DashboardPage() {
   const navigate = useNavigate()
-
   function logout() {
     clearAuthToken()
     navigate('/login', { replace: true })
